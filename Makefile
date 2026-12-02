@@ -7,7 +7,9 @@
 #   make deps     install the dependencies (PySide6, pyserial, cryptography)
 #   make check    byte-compile the GUI
 #   make test     run the Python tests
+#   make build    build the package for this OS (alias for package)
 #   make package  build the package for this OS (see packaging/README.md)
+#   make clean    remove build and packaging artifacts
 #
 # Python: PYTHON overrides the interpreter (make PYTHON=/opt/py/bin/python gui).
 # Without it the project virtualenv wins when it exists (VENV, default .venv),
@@ -66,7 +68,7 @@ ifeq ($(origin PYTHON),undefined)
   endif
 endif
 
-.PHONY: gui deps check test package help
+.PHONY: gui deps check test build package clean help
 
 gui: check
 	$(PYTHON) flash_gui.py
@@ -82,6 +84,11 @@ test: check
 
 package: check
 	$(PACKAGER)
+
+build: package
+
+clean:
+	rm -rf build dist packaging/boot-flasher.ico packaging/boot-flasher.icns
 
 .DEFAULT_GOAL := help
 
