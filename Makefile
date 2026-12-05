@@ -106,6 +106,10 @@ setup: docker-install ## Prepare host: Docker access, buildx, emulation (no sudo
 		c=$$(docker create docker/buildx-bin /buildx) && \
 		docker cp "$$c:/buildx" "$$HOME/.docker/cli-plugins/docker-buildx" && \
 		docker rm "$$c" >/dev/null; }
+	@[ -d ../bootloader ] || { echo "Fetching soccentric-lyra/bootloader into ../bootloader..."; \
+		if command -v git >/dev/null 2>&1; then git clone --depth 1 https://github.com/soccentric-lyra/bootloader.git ../bootloader; \
+		else mkdir -p ../bootloader && { curl -fsSL https://github.com/soccentric-lyra/bootloader/archive/HEAD.tar.gz 2>/dev/null || \
+		     wget -qO- https://github.com/soccentric-lyra/bootloader/archive/HEAD.tar.gz; } | tar xz --strip-components=1 -C ../bootloader; fi; }
 	@echo "Host is ready."
 
 docker-install: ## Verify Docker is installed and usable without sudo
@@ -118,10 +122,10 @@ ci-image: docker-install ## Build the CI container (docker/ci.Dockerfile)
 	@docker image inspect bootloader-gui-ci >/dev/null 2>&1 || docker build -t bootloader-gui-ci -f docker/ci.Dockerfile docker
 
 docker-build: ci-image ## Run make build inside the CI container
-	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) bootloader-gui-ci make build
+	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -v $(abspath $(CURDIR)/../bootloader):$(abspath $(CURDIR)/../bootloader) -w $(CURDIR) bootloader-gui-ci make build
 
 docker-test: ci-image ## Run make test inside the CI container
-	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) bootloader-gui-ci make test
+	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -v $(abspath $(CURDIR)/../bootloader):$(abspath $(CURDIR)/../bootloader) -w $(CURDIR) bootloader-gui-ci make test
 
 docker-lint: ci-image ## Run make lint inside the CI container
-	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) bootloader-gui-ci make lint
+	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -v $(abspath $(CURDIR)/../bootloader):$(abspath $(CURDIR)/../bootloader) -w $(CURDIR) bootloader-gui-ci make lint
