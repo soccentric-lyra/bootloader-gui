@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the BOOT Flasher app icon.
 
-Every SoCcentric app icon is its sidebar badge: the app's glyph from
+Every SOCCENTRIC app icon is its sidebar badge: the app's glyph from
 soc_icons.py, white on a rounded accent plate, with the badge's corner
 radius and inset.  This script writes
 

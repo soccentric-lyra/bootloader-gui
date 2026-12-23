@@ -39,7 +39,7 @@ Shortcuts: `Ctrl+1`..`Ctrl+6` pages, `Ctrl+Enter` run the whole pipeline, `Ctrl+
 
 ## Layout
 
-`flash_gui.py` is the entry point; `gui/` holds `window.py`, `pages.py`, `projects.py` (the project list), `runner.py`, `device.py`, `terminal.py` (the debug UART monitor), `widgets.py`, `theme.py` and `icons.py`. `theme.py` is the reference SoCcentric theme (tokens, fonts, light/dark, the one style sheet) and is copied byte-identically into Factory Data, HWVAL Studio and HWVAL Factory.
+`flash_gui.py` is the entry point; `gui/` holds `window.py`, `pages.py`, `projects.py` (the project list), `runner.py`, `device.py`, `terminal.py` (the debug UART monitor), `widgets.py`, `theme.py` and `icons.py`. `theme.py` is the reference SOCCENTRIC theme (tokens, fonts, light/dark, the one style sheet) and is copied byte-identically into Factory Data, HWVAL Studio and HWVAL Factory.
 
 ## License
 

@@ -30,7 +30,7 @@
 #
 # Code lives in gui/: window.py (main window), pages.py, widgets.py,
 # projects.py (the project list), runner.py, device.py, and the shared
-# SoCcentric UI files soc_theme.py, soc_icons.py, soc_widgets.py and
+# SOCCENTRIC UI files soc_theme.py, soc_icons.py, soc_widgets.py and
 # soc_terminal.py (the debug UART monitor).
 #
 

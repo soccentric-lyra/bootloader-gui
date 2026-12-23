@@ -1,7 +1,7 @@
-"""Widgets of the flash GUI on top of the shared SoCcentric shell.
+"""Widgets of the flash GUI on top of the shared SOCCENTRIC shell.
 
 The shell (Card, NavItem, Switch, labels...) lives in ``soc_widgets.py``,
-shared with the other SoCcentric apps; this module adds the flasher's own
+shared with the other SOCCENTRIC apps; this module adds the flasher's own
 StepTracker.  Every Qt name used inside a paintEvent is
 imported at the top: an exception there aborts the process.
 """
