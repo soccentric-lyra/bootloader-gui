@@ -139,3 +139,8 @@ docker-lint: ci-image ## Run make lint inside the CI container
 .PHONY: lint
 lint:
 	@echo "bootloader-gui: not applicable: this repository has no lint step."
+
+# Standard fleet target: run the same stages as .basecamp.yml locally.
+.PHONY: ci
+ci: ## Run the Basecamp pipeline stages locally (setup, build, test, lint)
+	@./bootstrap.sh
