@@ -134,3 +134,8 @@ docker-test: ci-image ## Run make test inside the CI container
 
 docker-lint: ci-image ## Run make lint inside the CI container
 	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -v $(abspath $(CURDIR)/../bootloader):$(abspath $(CURDIR)/../bootloader) -w $(CURDIR) bootloader-gui-ci make lint
+
+# Standard fleet targets: every repository exposes setup/build/test/lint.
+.PHONY: lint
+lint:
+	@echo "bootloader-gui: not applicable: this repository has no lint step."
